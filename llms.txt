@@ -1,0 +1,20 @@
+# Flutter BLE Sample
+
+> Small Flutter app showing the full Bluetooth Low Energy flow with flutter_blue_plus: scan, connect, discover services, read, write and notify characteristics. No other packages.
+
+## When to use
+
+Use it when you need a minimal, working example of BLE scanning, connecting and reading, writing or subscribing to characteristics in Flutter.
+Not for: classic Bluetooth, BLE peripherals or advertising, or production device management.
+
+## Docs
+
+- [README](https://github.com/sharmadhiraj/Flutter-BLE-Sample#readme): features, layout, permissions, run steps
+- [CHANGELOG](https://github.com/sharmadhiraj/Flutter-BLE-Sample/blob/main/CHANGELOG.md): 2.0.0 changes
+
+## Code
+
+- [Scan screen](lib/features/scan/scan_screen.dart): scanning, adapter state, sorting
+- [Device screen](lib/features/device/device_screen.dart): service discovery
+- [Characteristic tile](lib/features/device/widgets/characteristic_tile.dart): read, write, notify
+- [BleValue](lib/models/ble_value.dart): hex and text conversion
