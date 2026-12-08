@@ -8,6 +8,7 @@
 - Added: one device screen with expandable services and characteristic properties.
 - Added: dark theme, unit and widget tests, GitHub Actions CI.
 - Changed: restructured `lib/` into `models/`, `features/` and `widgets/`; removed `util/` and `screens/`.
+- Changed: imports moved to `material_ui` (Flutter 3.47 deprecates `material.dart`); lints now follow the flutter_essentials rule set.
 - Changed: Material 3 enabled; `License.free` replaced by `License.nonprofit`.
 - Changed: requires Flutter 3.47 and Dart 3.13; stricter lints.
 - Changed: Android Gradle 9.3.1, AGP 9.1.0, Kotlin 2.4.0, Java 17; Jetifier removed.

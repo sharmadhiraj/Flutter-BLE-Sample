@@ -5,6 +5,10 @@ A small, readable Flutter app that shows the whole Bluetooth Low Energy flow wit
 then read, write and subscribe to characteristics. It uses no other packages, so the BLE code is
 easy to copy into your own app.
 
+![Demo of scanning, connecting, reading, writing and notifications](docs/demo.gif)
+
+The recording uses a simulated heart rate strap.
+
 ## Features
 
 - [x] Scan for devices with name, RSSI and connectable state, sorted by signal strength
