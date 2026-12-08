@@ -1,10 +1,11 @@
 name: flutter_ble_sample
 description: "A simple Flutter app demonstrating Bluetooth Low Energy (BLE) functionality."
-publish_to: 'none'
-version: 1.0.0+1
+publish_to: none
+version: 2.0.0+1
 
 environment:
-  sdk: '>=3.3.1 <4.0.0'
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
@@ -12,6 +13,8 @@ dependencies:
   flutter_blue_plus: ^2.0.0
 
 dev_dependencies:
+  flutter_test:
+    sdk: flutter
   flutter_lints: ^6.0.0
 
 flutter:
