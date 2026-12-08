@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_ble_sample/features/device/widgets/service_tile.dart';
-import 'package:flutter_ble_sample/widgets/error_snack_bar.dart';
 import 'package:flutter_ble_sample/widgets/state_message.dart';
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 
@@ -68,11 +67,5 @@ class _DeviceScreenState extends State<DeviceScreen> {
 
   void _retry() {
     setState(() => _services = widget.device.discoverServices());
-    _services.catchError((Object error) {
-      if (mounted) {
-        showErrorSnackBar(context, error);
-      }
-      return <BluetoothService>[];
-    });
   }
 }

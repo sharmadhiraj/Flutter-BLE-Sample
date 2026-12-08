@@ -4,10 +4,17 @@ import 'package:flutter_ble_sample/models/ble_value.dart';
 import 'package:flutter_ble_sample/widgets/error_snack_bar.dart';
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 
-class CharacteristicTile extends StatelessWidget {
+class CharacteristicTile extends StatefulWidget {
   const CharacteristicTile({required this.characteristic, super.key});
 
   final BluetoothCharacteristic characteristic;
+
+  @override
+  State<CharacteristicTile> createState() => _CharacteristicTileState();
+}
+
+class _CharacteristicTileState extends State<CharacteristicTile> {
+  BluetoothCharacteristic get characteristic => widget.characteristic;
 
   CharacteristicProperties get _properties => characteristic.properties;
 
