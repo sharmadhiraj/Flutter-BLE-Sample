@@ -23,4 +23,9 @@ void main() {
   test("text round trip", () {
     expect(BleValue.fromText("hi").toText(), "hi");
   });
+
+  test("printableText is null for non printable bytes", () {
+    expect(const BleValue([0x48, 0x69]).printableText, "Hi");
+    expect(const BleValue([0, 0x4D]).printableText, isNull);
+  });
 }

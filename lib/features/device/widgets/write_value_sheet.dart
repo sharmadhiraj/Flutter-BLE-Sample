@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_ble_sample/models/ble_value.dart';
 
 Future<BleValue?> showWriteValueSheet(BuildContext context) {
@@ -29,7 +29,7 @@ class _WriteValueSheetState extends State<_WriteValueSheet> {
 
   void _submit() {
     try {
-      final text = _controller.text;
+      final String text = _controller.text;
       Navigator.pop(
         context,
         _isHex ? BleValue.fromHex(text) : BleValue.fromText(text),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_ble_sample/features/device/device_screen.dart';
 import 'package:flutter_ble_sample/features/scan/widgets/device_tile.dart';
 import 'package:flutter_ble_sample/widgets/error_snack_bar.dart';
@@ -30,7 +30,7 @@ class _ScanScreenState extends State<ScanScreen> {
   }
 
   Future<void> _checkSupport() async {
-    final isSupported = await FlutterBluePlus.isSupported;
+    final bool isSupported = await FlutterBluePlus.isSupported;
     if (mounted) {
       setState(() => _isSupported = isSupported);
     }
@@ -62,7 +62,7 @@ class _ScanScreenState extends State<ScanScreen> {
       stream: FlutterBluePlus.isScanning,
       initialData: false,
       builder: (context, snapshot) {
-        final isScanning = snapshot.data ?? false;
+        final bool isScanning = snapshot.data ?? false;
         return Semantics(
           button: true,
           label: isScanning ? "Stop scan" : "Start scan",
@@ -102,7 +102,7 @@ class _ScanScreenState extends State<ScanScreen> {
       stream: FlutterBluePlus.scanResults,
       initialData: FlutterBluePlus.lastScanResults,
       builder: (context, snapshot) {
-        final results = [...?snapshot.data]
+        final List<ScanResult> results = [...?snapshot.data]
           ..sort((a, b) => b.rssi.compareTo(a.rssi));
         if (results.isEmpty) {
           return StateMessage(

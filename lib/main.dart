@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_ble_sample/features/scan/scan_screen.dart';
 
 void main() {

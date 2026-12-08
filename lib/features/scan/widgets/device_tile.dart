@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_ble_sample/widgets/error_snack_bar.dart';
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 
@@ -11,7 +11,7 @@ class DeviceTile extends StatelessWidget {
   BluetoothDevice get _device => result.device;
 
   String get _title {
-    final name = result.advertisementData.advName;
+    final String name = result.advertisementData.advName;
     return name.isEmpty ? "Unknown device" : name;
   }
 
@@ -36,7 +36,7 @@ class DeviceTile extends StatelessWidget {
   }
 
   Widget _buildConnectButton(BuildContext context, bool isConnected) {
-    final isConnectable = result.advertisementData.connectable;
+    final bool isConnectable = result.advertisementData.connectable;
     return Semantics(
       button: true,
       label: "${isConnected ? "Disconnect" : "Connect"} $_title",

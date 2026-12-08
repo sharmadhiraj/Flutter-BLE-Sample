@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_ble_sample/features/device/widgets/write_value_sheet.dart';
 import 'package:flutter_ble_sample/models/ble_value.dart';
 import 'package:flutter_ble_sample/widgets/error_snack_bar.dart';
@@ -14,6 +14,8 @@ class CharacteristicTile extends StatefulWidget {
 }
 
 class _CharacteristicTileState extends State<CharacteristicTile> {
+  late bool _isNotifying = widget.characteristic.isNotifying;
+
   BluetoothCharacteristic get characteristic => widget.characteristic;
 
   CharacteristicProperties get _properties => characteristic.properties;
@@ -54,7 +56,8 @@ class _CharacteristicTileState extends State<CharacteristicTile> {
         if (value.isEmpty) {
           return const Text("No value yet");
         }
-        return Text("${value.toHex()}  (${value.toText()})");
+        final String? text = value.printableText;
+        return Text(text == null ? value.toHex() : "${value.toHex()}  ($text)");
       },
     );
   }
@@ -80,21 +83,25 @@ class _CharacteristicTileState extends State<CharacteristicTile> {
   }
 
   Widget _buildNotifySwitch(BuildContext context) {
-    return StreamBuilder<List<int>>(
-      stream: characteristic.lastValueStream,
-      builder: (context, _) => Semantics(
-        label: "Notify ${characteristic.characteristicUuid.str}",
-        child: Switch(
-          value: characteristic.isNotifying,
-          onChanged: (enabled) =>
-              _run(context, () => characteristic.setNotifyValue(enabled)),
-        ),
+    return Semantics(
+      label: "Notify ${characteristic.characteristicUuid.str}",
+      child: Switch(
+        value: _isNotifying,
+        onChanged: (bool enabled) async {
+          final bool succeeded = await _run(
+            context,
+            () => characteristic.setNotifyValue(enabled),
+          );
+          if (succeeded && mounted) {
+            setState(() => _isNotifying = enabled);
+          }
+        },
       ),
     );
   }
 
   Future<void> _write(BuildContext context) async {
-    final value = await showWriteValueSheet(context);
+    final BleValue? value = await showWriteValueSheet(context);
     if (value == null || !context.mounted) {
       return;
     }
@@ -107,16 +114,18 @@ class _CharacteristicTileState extends State<CharacteristicTile> {
     );
   }
 
-  Future<void> _run(
+  Future<bool> _run(
     BuildContext context,
     Future<Object?> Function() action,
   ) async {
     try {
       await action();
+      return true;
     } on Object catch (error) {
       if (context.mounted) {
         showErrorSnackBar(context, error);
       }
+      return false;
     }
   }
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_ble_sample/main.dart';
 import 'package:flutter_blue_plus_platform_interface/flutter_blue_plus_platform_interface.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -23,7 +23,7 @@ void main() {
     expect(find.text("Disconnect"), findsOneWidget);
 
     await tester.tap(find.text("Heart Strap"));
-    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.pumpAndSettle();
     expect(find.text("Service ${fakeServiceUuid.str}"), findsOneWidget);
 
     await tester.tap(find.textContaining("Service"));
