@@ -1,23 +1,27 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_ble_sample/screens/home.dart';
-import 'package:flutter_ble_sample/util/constant.dart';
+import 'package:flutter_ble_sample/features/scan/scan_screen.dart';
 
 void main() {
-  runApp(const FlutterBLESampleApp());
+  runApp(const FlutterBleSampleApp());
 }
 
-class FlutterBLESampleApp extends StatelessWidget {
-  const FlutterBLESampleApp({super.key});
+class FlutterBleSampleApp extends StatelessWidget {
+  const FlutterBleSampleApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: Constants.appName,
+      title: "Flutter BLE Sample",
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.blueAccent),
-        useMaterial3: false,
       ),
-      home: const HomeScreen(),
+      darkTheme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.blueAccent,
+          brightness: Brightness.dark,
+        ),
+      ),
+      home: const ScanScreen(),
     );
   }
 }
